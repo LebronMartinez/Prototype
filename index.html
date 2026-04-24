@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toi Ohomai Hub - Advanced Prototype</title>
+    <style>
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background-color: #f1f4f9; color: #333; padding: 20px; }
+
+       
+        .hub-container { max-width: 1250px; margin: 0 auto; }
+        
+        header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .user-title h1 { font-size: 28px; font-weight: 700; }
+        .custom-btn { background: white; border: 1px solid #ccc; padding: 8px 15px; border-radius: 6px; font-weight: 500; cursor: pointer; }
+
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-auto-rows: 150px;
+            gap: 12px;
+        }
+
+        .tile {
+            background: white; border-radius: 10px; padding: 15px;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; color: white; font-weight: 600; font-size: 13px;
+            cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05); text-decoration: none;
+        }
+        .tile:hover { transform: translateY(-4px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); filter: brightness(1.05); }
+
+        
+        .span-2 { grid-column: span 2; }
+        .tall { grid-row: span 2; }
+
+        .progress-tile { grid-column: span 2; grid-row: span 2; background: white; color: #2c3e50; display: block; text-align: left; padding: 25px; }
+        .p-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+        .badge { background: #6c5ce7; color: white; padding: 3px 8px; border-radius: 4px; font-size: 10px; }
+        .p-stats { display: flex; justify-content: space-between; margin-top: 20px; }
+        .p-stat h4 { font-size: 11px; color: #888; text-transform: uppercase; margin-bottom: 5px; }
+        .p-stat .val { font-size: 22px; font-weight: 800; }
+        .p-stat .sub { font-size: 11px; color: #e74c3c; font-weight: 700; margin-top: 4px; }
+
+       
+        .mfa { background: #f19066; } .success { background: #cfa448; } .it-help { background: #31988a; }
+        .moodle { background: #0d343a; } .google { background: #e67e60; } .on-campus { background: #79b7ae; }
+        .library { background: #e67e22; } .events { background: #93c47d; } .voice { background: #f1c40f; color: #333; }
+        .access { background: #e67e22; } .print { background: #54a0ff; } .help { background: #45aaf2; }
+        .timetable { background: #2bcbba; } .linked { background: #f39c12; } .office { background: #e67e22; }
+        .results { background: #a5d6a7; color: #333; } .pin { background: #fc5c65; } .sos { background: #eb3b5a; }
+        .email { background: #26de81; } .pass { background: #20bf6b; } .maps { background: #26de81; }
+        .alerts { background: #fa8231; } .assess { background: #4b2ea2; } .checkin { background: #211651; }
+
+        /* --- 5. DETAILED PROGRESS PAGE --- */
+        #detailed-page { display: none; background: #fff; border-radius: 15px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        .back-btn { background: #333; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-bottom: 20px; }
+        .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px; }
+        .detail-box { border: 1px solid #eee; padding: 20px; border-radius: 10px; }
+        .grade-bar { background: #eee; height: 12px; border-radius: 10px; overflow: hidden; margin: 10px 0; }
+        .grade-fill { background: #6c5ce7; height: 100%; transition: width 1.5s; }
+    </style>
+</head>
+<body>
+
+    <div id="hub-main" class="hub-container">
+        <header>
+            <div class="user-title">
+                <h1>Kia ora Lebron 👋</h1>
+                <p>Welcome back to your Toi Ohomai Hub.</p>
+            </div>
+            <button class="custom-btn">⚙️ Customise</button>
+        </header>
+
+        <main class="hub-grid">
+            <div class="tile progress-tile" onclick="openDetails()">
+                <div class="p-head">
+                    <h2>MyProgress <span class="badge">NEW</span></h2>
+                    <span style="color: #3498db; font-size: 13px; font-weight: 600;">Full Record →</span>
+                </div>
+                <div class="p-stats">
+                    <div class="p-stat"><h4>Completion</h4><div class="val">🟢 65%</div></div>
+                    <div class="p-stat"><h4>Next Due</h4><div class="val" style="font-size: 14px;">HCI Project</div><div class="sub">Due in 3 days</div></div>
+                    <div class="p-stat"><h4>Credits</h4><div class="val">90/120</div></div>
+                </div>
+            </div>
+
+            <div class="tile mfa span-2">Multi-Factor Authentication for Ākonga</div>
+            <div class="tile success">Ākonga Success</div>
+            <div class="tile it-help">IT Help</div>
+            <div class="tile moodle tall">Moodle</div>
+            <div class="tile google">Google Classroom</div>
+            <div class="tile on-campus tall">On Campus Services</div>
+
+            <div class="tile library">Library</div>
+            <div class="tile events">Events</div>
+            <div class="tile voice">Ākonga/Student Voice</div>
+            <div class="tile access">Accessibility</div>
+            <div class="tile help">Printing Help</div>
+
+            <div class="tile print">Print Balance</div>
+            <div class="tile timetable">My Timetable</div>
+            <div class="tile linked">LinkedIn Learning</div>
+            <div class="tile office">Office 365</div>
+            <div class="tile results">My Results</div>
+
+            <div class="tile pin">My PIN</div>
+            <div class="tile sos">Emergencies 07 557 8888</div>
+            <div class="tile email">My Email</div>
+            <div class="tile pass">Password Reset</div>
+            <div class="tile maps">Campus Maps</div>
+
+            <div class="tile alerts">Alerts (0)</div>
+            <div class="tile assess span-2">My Assessments <span class="badge">NEW</span></div>
+            <div class="tile checkin span-2" style="text-align: left; align-items: start;">
+                <div style="font-size: 10px;">Check In Now</div>
+                <div style="font-size: 12px; margin-top: 5px;">HCI (COMP.7213)</div>
+                <div style="font-size: 10px; color: #ccc;">J142 - Junlei Hong</div>
+            </div>
+        </main>
+    </div>
+
+    <div id="detailed-page" class="hub-container">
+        <button class="back-btn" onclick="closeDetails()">← Back to Hub</button>
+        <h1>Academic Dashboard</h1>
+        
+        <div class="detail-grid">
+            <div class="detail-box">
+                <h3>Semester 1 Performance</h3>
+                <div style="margin-top: 15px;">
+                    <p>COMP.7213 Human Computer Interaction</p>
+                    <div class="grade-bar"><div class="grade-fill" style="width: 88%;"></div></div>
+                    <small>Current Grade: A+ (88%)</small>
+                </div>
+                <div style="margin-top: 15px;">
+                    <p>COMP.7201 Advanced Programming</p>
+                    <div class="grade-bar"><div class="grade-fill" style="width: 72%;"></div></div>
+                    <small>Current Grade: B (72%)</small>
+                </div>
+            </div>
+            
+            <div class="detail-box">
+                <h3>Insights</h3>
+                <p style="font-size: 14px; color: #666; margin-bottom: 20px;">Based on your current progress, you are expected to graduate in December 2026.</p>
+                <div style="display: flex; gap: 20px;">
+                    <div><strong>GPA:</strong><br><span style="font-size: 24px; color: #6c5ce7;">7.2</span></div>
+                    <div><strong>Attendance:</strong><br><span style="font-size: 24px; color: #27ae60;">94%</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openDetails() {
+            document.getElementById('hub-main').style.display = 'none';
+            document.getElementById('detailed-page').style.display = 'block';
+            window.scrollTo(0,0);
+        }
+        function closeDetails() {
+            document.getElementById('detailed-page').style.display = 'none';
+            document.getElementById('hub-main').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
